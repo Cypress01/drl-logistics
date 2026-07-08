@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  opacity: 0;
+}
+
+#root.loaded {
+  opacity: 1;
+  transition: opacity 0.3s ease-out;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes fade-only {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-fade-only {
+  animation: fade-only 0.5s ease-out forwards;
+}
+
+@keyframes diagonal-sweep {
+  0% { transform: translate(-100%) translateY(-100%); }
+  100% { transform: translate(100%) translateY(100%); }
+}
+
+.animate-diagonal-sweep {
+  animation: diagonal-sweep 1.5s ease-in-out infinite;
+}
