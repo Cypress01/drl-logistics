@@ -117,7 +117,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         {/* Copyright */}
         <div className="text-center text-white/40 text-sm">
-          &copy; 2025 DRL Management & Logistics. All rights reserved.
+          &copy; 2026 DRL Management & Logistics. All rights reserved.
         </div>
       </div>
     </footer>
