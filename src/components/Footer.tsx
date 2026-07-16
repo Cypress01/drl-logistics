@@ -1,7 +1,7 @@
 import { Truck, Phone, Mail, MapPin, Shield } from 'lucide-react';
 
 interface FooterProps {
-  onNavigate: (page: 'home' | 'quote') => void;
+  onNavigate: (page: 'home' | 'quote' | 'admin-login') => void;
 }
 
 export default function Footer({ onNavigate }: FooterProps) {
@@ -116,8 +116,14 @@ export default function Footer({ onNavigate }: FooterProps) {
         <div className="h-px bg-white/10 mb-8"></div>
 
         {/* Copyright */}
-        <div className="text-center text-white/40 text-sm">
-          &copy; 2026 DRL Management & Logistics. All rights reserved.
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-white/40 text-sm">
+          <span>&copy; 2026 DRL Management & Logistics. All rights reserved.</span>
+          <button
+            onClick={() => onNavigate('admin-login')}
+            className="text-white/20 hover:text-white/50 transition-colors text-xs font-medium tracking-wide"
+          >
+            Admin
+          </button>
         </div>
       </div>
     </footer>

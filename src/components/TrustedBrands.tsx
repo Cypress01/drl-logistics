@@ -1,31 +1,50 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  Film,
-  Ghost,
-  Mountain,
-  Trophy,
-  Landmark,
-  Sparkles,
-  Hotel,
-  Gem,
-  Palmtree,
-  Medal,
-  GraduationCap,
-} from 'lucide-react';
 
 const brands = [
-  { name: 'Fox Entertainment', icon: Film },
-  { name: 'Snapchat', icon: Ghost },
-  { name: 'Paramount', icon: Mountain },
-  { name: 'Los Angeles Lakers', icon: Trophy },
-  { name: 'SoFi Stadium', icon: Landmark },
-  { name: 'Neiman Marcus', icon: Sparkles },
-  { name: 'Ritz-Carlton', icon: Hotel },
-  { name: 'Hotel Bel-Air', icon: Gem },
-  { name: 'PelicanHill Resort', icon: Palmtree },
-  { name: 'LA Country Club', icon: Medal },
-  { name: 'Pepperdine University', icon: GraduationCap },
+  { name: 'Fox Entertainment', domain: 'fox.com', initial: 'F' },
+  { name: 'Snapchat', domain: 'snapchat.com', initial: 'S' },
+  { name: 'Paramount', domain: 'paramount.com', initial: 'P' },
+  { name: 'Los Angeles Lakers', domain: 'lakers.com', initial: 'L' },
+  { name: 'SoFi Stadium', domain: 'sofistadium.com', initial: 'S' },
+  { name: 'Neiman Marcus', domain: 'neimanmarcus.com', initial: 'N' },
+  { name: 'Ritz-Carlton', domain: 'ritzcarlton.com', initial: 'R' },
+  { name: 'Hotel Bel-Air', domain: 'hotelbelair.com', initial: 'B' },
+  { name: 'Pelican Hill Resort', domain: 'pelicanhill.com', initial: 'P' },
+  { name: 'LA Country Club', domain: 'thelacc.org', initial: 'L' },
+  { name: 'Pepperdine University', domain: 'pepperdine.edu', initial: 'P' },
 ];
+
+const SOURCES = (domain: string) => [
+  `https://logo.uplead.com/${domain}`,
+  `https://www.google.com/s2/favicons?domain=${domain}&sz=256`,
+];
+
+function BrandLogo({ domain, name, initial }: { domain: string; name: string; initial: string }) {
+  const [sourceIndex, setSourceIndex] = useState(0);
+
+  const sources = SOURCES(domain);
+  const allFailed = sourceIndex >= sources.length;
+
+  if (allFailed) {
+    return (
+      <span
+        className="text-2xl font-black select-none"
+        style={{ color: '#0C1635', opacity: 0.6 }}
+      >
+        {initial}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={sources[sourceIndex]}
+      alt={name}
+      className="max-h-9 max-w-[88px] w-auto object-contain rounded-xl transition-all duration-500 grayscale group-hover:grayscale-0"
+      onError={() => setSourceIndex((i) => i + 1)}
+    />
+  );
+}
 
 export default function TrustedBrands() {
   const [visible, setVisible] = useState(false);
@@ -80,27 +99,28 @@ export default function TrustedBrands() {
 
         {/* Brand grid */}
         <div ref={ref} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-5">
-          {brands.map((brand, i) => {
-            const Icon = brand.icon;
-            return (
-              <div
-                key={brand.name}
-                className={`group relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 transition-all duration-500 hover:bg-white/10 hover:border-ctx-blue/40 hover:-translate-y-2 ${
-                  visible ? 'animate-logo-enter' : 'opacity-0'
-                }`}
-                style={{ animationDelay: `${i * 0.06}s` }}
-              >
-                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-ctx-blue/20 transition-all duration-500">
-                  <Icon className="w-6 h-6 text-white/70 group-hover:text-white transition-colors" strokeWidth={1.8} />
-                </div>
-                <span className="text-xs sm:text-sm font-semibold text-white/70 group-hover:text-white transition-colors text-center leading-tight">
-                  {brand.name}
-                </span>
+          {brands.map((brand, i) => (
+            <div
+              key={brand.name}
+              className={`group relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 flex flex-col items-center justify-center gap-3 transition-all duration-500 hover:bg-white/10 hover:border-ctx-blue/40 hover:-translate-y-2 ${
+                visible ? 'animate-logo-enter' : 'opacity-0'
+              }`}
+              style={{ animationDelay: `${i * 0.06}s` }}
+            >
+              {/* Logo — glassmorphism pill */}
+              <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_4px_16px_rgba(0,0,0,0.25)] group-hover:bg-white/20 group-hover:border-white/35 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_32px_rgba(38,99,255,0.18)] transition-all duration-500">
+                <BrandLogo domain={brand.domain} name={brand.name} initial={brand.initial} />
               </div>
-            );
-          })}
+
+              {/* Brand name */}
+              <span className="text-xs font-semibold text-white/60 group-hover:text-white/90 transition-colors text-center leading-tight">
+                {brand.name}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
+
