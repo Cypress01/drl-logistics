@@ -48,12 +48,3 @@ body {
 .animate-fade-only {
   animation: fade-only 0.5s ease-out forwards;
 }
-
-@keyframes diagonal-sweep {
-  0% { transform: translate(-100%) translateY(-100%); }
-  100% { transform: translate(100%) translateY(100%); }
-}
-
-.animate-diagonal-sweep {
-  animation: diagonal-sweep 1.5s ease-in-out infinite;
-}

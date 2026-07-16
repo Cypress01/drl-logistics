@@ -1,5 +1,8 @@
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
-const TO_EMAIL = 'nathslade01@gmail.com';
+const TO_EMAILS = [
+  'nathslade01@gmail.com',
+  'second@example.com', // ← replace with the second recipient
+];
 const FROM_EMAIL = 'onboarding@resend.dev';
 
 Deno.serve(async (req) => {
@@ -129,7 +132,7 @@ Deno.serve(async (req) => {
       },
       body: JSON.stringify({
         from: `DRL Logistics <${FROM_EMAIL}>`,
-        to: [TO_EMAIL],
+        to: TO_EMAILS,
         subject: `New Quote Request — ${lead.name}${lead.company ? ` (${lead.company})` : ''}`,
         html,
       }),

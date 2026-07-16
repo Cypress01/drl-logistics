@@ -40,7 +40,7 @@ function BrandLogo({ domain, name, initial }: { domain: string; name: string; in
     <img
       src={sources[sourceIndex]}
       alt={name}
-      className="max-h-9 max-w-[88px] w-auto object-contain rounded-xl transition-all duration-500 grayscale group-hover:grayscale-0"
+      className="max-h-9 max-w-[88px] w-auto object-contain rounded-xl transition-all duration-500"
       onError={() => setSourceIndex((i) => i + 1)}
     />
   );

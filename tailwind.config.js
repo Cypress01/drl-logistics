@@ -20,7 +20,6 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
-        'fade-in-up': 'fade-in-up 0.7s ease-out forwards',
         'orbit-slow': 'orbit-slow 18s ease-in-out infinite',
         'orbit-slower': 'orbit-slower 22s ease-in-out infinite',
         'orbit-medium': 'orbit-medium 15s ease-in-out infinite',
@@ -30,17 +29,9 @@ export default {
         'cta-enter': 'cta-enter 0.8s ease-out 0.3s forwards',
         'card-fade-up': 'card-fade-up 0.6s ease-out forwards',
         'pulse-glow': 'pulse-glow 2.5s ease-in-out infinite',
-        'count-up': 'count-up 0.8s ease-out forwards',
         'gradient-drift': 'gradient-drift 12s ease infinite',
-        'grid-pan': 'grid-pan 1.2s linear infinite',
-        'shimmer': 'shimmer 2.5s linear infinite',
-        'shine': 'shine 3s linear infinite',
       },
       keyframes: {
-        'fade-in-up': {
-          '0%': { opacity: '0', transform: 'translate3d(0, 30px, 0)' },
-          'to': { opacity: '1', transform: 'translateZ(0)' },
-        },
         'orbit-slow': {
           '0%': { transform: 'translate(0) rotate(0)' },
           '50%': { transform: 'translate(30px, -30px) rotate(180deg)' },
@@ -80,26 +71,10 @@ export default {
           '0%, 100%': { boxShadow: '0 0 20px rgba(58, 110, 255, 0.3)' },
           '50%': { boxShadow: '0 0 40px rgba(58, 110, 255, 0.6)' },
         },
-        'count-up': {
-          '0%': { opacity: '0', transform: 'translate3d(0, 20px, 0)' },
-          'to': { opacity: '1', transform: 'translateZ(0)' },
-        },
         'gradient-drift': {
           '0%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
           '100%': { backgroundPosition: '0% 50%' },
-        },
-        'grid-pan': {
-          '0%': { transform: 'translate(0)' },
-          '100%': { transform: 'translate(20px, 20px)' },
-        },
-        'shimmer': {
-          '0%': { transform: 'translate(-100%) skew(-15deg)' },
-          '100%': { transform: 'translate(200%) skew(-15deg)' },
-        },
-        'shine': {
-          '0%': { backgroundPosition: '-200% center' },
-          '100%': { backgroundPosition: '200% center' },
         },
       },
     },
