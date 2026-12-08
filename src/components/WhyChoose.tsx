@@ -20,7 +20,7 @@ const features = [
   {
     icon: ShieldCheck,
     title: 'Proven Reliability',
-    description: 'Over 12 years and 2M+ deliveries serving top companies.',
+    description: 'Over 12 years and 1500+ deliveries serving top companies.',
   },
 ];
 
