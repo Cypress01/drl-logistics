@@ -18,7 +18,7 @@ function BrandLogo({ logo, initial }: { logo?: string; initial: string }) {
     <img
       src={logo}
       alt=""
-      className="max-h-9 max-w-[48px] w-auto object-contain rounded-xl transition-all duration-500"
+      className="max-h-full max-w-full w-auto object-contain transition-all duration-500"
       onError={() => setFailed(true)}
     />
   );
@@ -86,7 +86,7 @@ export default function TrustedBrands() {
               style={{ animationDelay: `${i * 0.06}s` }}
             >
               {/* Logo — glassmorphism pill */}
-              <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_4px_16px_rgba(0,0,0,0.25)] group-hover:bg-white/20 group-hover:border-white/35 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_32px_rgba(38,99,255,0.18)] transition-all duration-500">
+              <div className="w-20 h-20 p-3 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_4px_16px_rgba(0,0,0,0.25)] group-hover:bg-white/20 group-hover:border-white/35 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_32px_rgba(38,99,255,0.18)] transition-all duration-500">
                 <BrandLogo logo={brand.logo} initial={brand.initial} />
               </div>
 
