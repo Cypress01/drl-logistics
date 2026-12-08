@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 
 const brands: { name: string; initial: string; logo?: string }[] = [
-  { name: 'Morgan City Supply of Louisiana', initial: 'M' },
-  { name: 'Pelican Companies of America', initial: 'P' },
-  { name: 'Tiger Island Hardware & Outdoors', initial: 'T', logo: '/images/tiger-island-logo.jpg' },
-  { name: 'Clinic Pharmacy', initial: 'C' },
+  { name: 'Pelican Companies of America', initial: 'P', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/PELICAN-COMPANIES-LOGO-ieIDuwAPCZwfrIMgmS6zVw3GVoWcVO.png' },
+  { name: 'Tiger Island Hardware & Outdoors', initial: 'T', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749287756-7scINPwktWTS5NQoKNHgoco70Q7WA9.jpg' },
+  { name: 'Clinic Pharmacy', initial: 'C', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749291673-GeMNazTmg0VZjMK3lYBcpesDPE2Z4K.jpg' },
+  { name: 'GJ Curbside', initial: 'G', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749940381-dPhTCwjMEYGuuwnLOaxImNWcaF14JM.jpg' },
+  { name: 'Patterson State Bank', initial: 'P', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749933648-52qrAKaPshzjlXmMUZfcQEMMCevbys.jpg' },
+  { name: 'Barousse Furniture', initial: 'B', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749918969-tO1QQJlnqKikLTLYwbl2EsQb9PUWE9.jpg' },
 ];
 
 function BrandLogo({ logo, initial }: { logo?: string; initial: string }) {
@@ -18,7 +20,7 @@ function BrandLogo({ logo, initial }: { logo?: string; initial: string }) {
     <img
       src={logo}
       alt=""
-      className="max-h-full max-w-full w-auto object-contain transition-all duration-500"
+      className="h-full w-full rounded-xl bg-white p-1 object-contain transition-all duration-500"
       onError={() => setFailed(true)}
     />
   );
@@ -76,7 +78,7 @@ export default function TrustedBrands() {
         </div>
 
         {/* Brand grid */}
-        <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 max-w-4xl mx-auto">
+        <div ref={ref} className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5 max-w-4xl mx-auto">
           {brands.map((brand, i) => (
             <div
               key={brand.name}
