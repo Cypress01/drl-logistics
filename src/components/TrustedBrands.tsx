@@ -1,47 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 
-const brands = [
-  { name: 'Fox Entertainment', domain: 'fox.com', initial: 'F' },
-  { name: 'Snapchat', domain: 'snapchat.com', initial: 'S' },
-  { name: 'Paramount', domain: 'paramount.com', initial: 'P' },
-  { name: 'Los Angeles Lakers', domain: 'lakers.com', initial: 'L' },
-  { name: 'SoFi Stadium', domain: 'sofistadium.com', initial: 'S' },
-  { name: 'Neiman Marcus', domain: 'neimanmarcus.com', initial: 'N' },
-  { name: 'Ritz-Carlton', domain: 'ritzcarlton.com', initial: 'R' },
-  { name: 'Hotel Bel-Air', domain: 'hotelbelair.com', initial: 'B' },
-  { name: 'Pelican Hill Resort', domain: 'pelicanhill.com', initial: 'P' },
-  { name: 'LA Country Club', domain: 'thelacc.org', initial: 'L' },
-  { name: 'Pepperdine University', domain: 'pepperdine.edu', initial: 'P' },
+const brands: { name: string; initial: string; logo?: string }[] = [
+  { name: 'Morgan City Supply of Louisiana', initial: 'M' },
+  { name: 'Pelican Companies of America', initial: 'P' },
+  { name: 'Tiger Island Hardware & Outdoors', initial: 'T', logo: 'https://doitbest.scene7.com/is/image/doitbest/569x441-tiger-island-logo' },
+  { name: 'Clinic Pharmacy', initial: 'C' },
 ];
 
-const SOURCES = (domain: string) => [
-  `https://logo.uplead.com/${domain}`,
-  `https://www.google.com/s2/favicons?domain=${domain}&sz=256`,
-];
+function BrandLogo({ logo, initial }: { logo?: string; initial: string }) {
+  const [failed, setFailed] = useState(false);
 
-function BrandLogo({ domain, name, initial }: { domain: string; name: string; initial: string }) {
-  const [sourceIndex, setSourceIndex] = useState(0);
-
-  const sources = SOURCES(domain);
-  const allFailed = sourceIndex >= sources.length;
-
-  if (allFailed) {
-    return (
-      <span
-        className="text-2xl font-black select-none"
-        style={{ color: '#0C1635', opacity: 0.6 }}
-      >
-        {initial}
-      </span>
-    );
+  if (!logo || failed) {
+    return <span aria-hidden="true" className="text-2xl font-black select-none text-white/80">{initial}</span>;
   }
 
   return (
     <img
-      src={sources[sourceIndex]}
-      alt={name}
-      className="max-h-9 max-w-[88px] w-auto object-contain rounded-xl transition-all duration-500"
-      onError={() => setSourceIndex((i) => i + 1)}
+      src={logo}
+      alt=""
+      className="max-h-9 max-w-[48px] w-auto object-contain rounded-xl transition-all duration-500"
+      onError={() => setFailed(true)}
     />
   );
 }
@@ -98,7 +76,7 @@ export default function TrustedBrands() {
         </div>
 
         {/* Brand grid */}
-        <div ref={ref} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-5">
+        <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 max-w-4xl mx-auto">
           {brands.map((brand, i) => (
             <div
               key={brand.name}
@@ -109,7 +87,7 @@ export default function TrustedBrands() {
             >
               {/* Logo — glassmorphism pill */}
               <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_4px_16px_rgba(0,0,0,0.25)] group-hover:bg-white/20 group-hover:border-white/35 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_32px_rgba(38,99,255,0.18)] transition-all duration-500">
-                <BrandLogo domain={brand.domain} name={brand.name} initial={brand.initial} />
+                <BrandLogo logo={brand.logo} initial={brand.initial} />
               </div>
 
               {/* Brand name */}
