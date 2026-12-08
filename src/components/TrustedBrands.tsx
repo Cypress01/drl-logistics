@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const brands: { name: string; initial: string; logo?: string }[] = [
   {
-    name: 'M-I swaco',
+    name: 'M-I Swaco',
     initial: 'M',
     logo: '/images/MI_SWACO_square_1200.png'
   },
