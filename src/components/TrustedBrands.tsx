@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import miSwacoLogo from "../images/MI_SWACO_square_1200.png";
+import ablFabricatorsLogo from "../images/ABL_Fabricators_square_1200.png";
+import lapcoLogo from "../images/file_00000000c8dc8210aa5e2e6c0038a790.png";
 
 const brands: { name: string; initial: string; logo?: string }[] = [
-  { name: 'M-I swaco', initial: 'P', logo: 'public/images/MI_SWACO_square_1200.png' },
+  { name: 'M-I swaco', initial: 'M', logo: miSwacoLogo },
   { name: 'Tiger Island Hardware & Outdoors', initial: 'T', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749287756-7scINPwktWTS5NQoKNHgoco70Q7WA9.jpg' },
   { name: 'Clinic Pharmacy', initial: 'C', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749291673-GeMNazTmg0VZjMK3lYBcpesDPE2Z4K.jpg' },
-  { name: 'GJ Curbside', initial: 'G', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749940381-dPhTCwjMEYGuuwnLOaxImNWcaF14JM.jpg' },
-  { name: 'Patterson State Bank', initial: 'P', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749933648-52qrAKaPshzjlXmMUZfcQEMMCevbys.jpg' },
+  { name: 'ABL Fabricators LLC', initial: 'A', logo: ablFabricatorsLogo },
+  { name: 'Lapco Factory Outlet Store', initial: 'L', logo: lapcoLogo },
   { name: 'Barousse Furniture', initial: 'B', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749918969-tO1QQJlnqKikLTLYwbl2EsQb9PUWE9.jpg' },
 ];
 
