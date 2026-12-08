@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const brands: { name: string; initial: string; logo?: string }[] = [
-  { name: 'Pelican Companies of America', initial: 'P', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/PELICAN-COMPANIES-LOGO-ieIDuwAPCZwfrIMgmS6zVw3GVoWcVO.png' },
+  { name: 'M-I swaco', initial: 'P', logo: 'public/images/MI_SWACO_square_1200.png' },
   { name: 'Tiger Island Hardware & Outdoors', initial: 'T', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749287756-7scINPwktWTS5NQoKNHgoco70Q7WA9.jpg' },
   { name: 'Clinic Pharmacy', initial: 'C', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749291673-GeMNazTmg0VZjMK3lYBcpesDPE2Z4K.jpg' },
   { name: 'GJ Curbside', initial: 'G', logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1796749940381-dPhTCwjMEYGuuwnLOaxImNWcaF14JM.jpg' },
