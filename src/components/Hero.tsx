@@ -7,7 +7,7 @@ interface HeroProps {
 
 export default function Hero({ onQuote }: HeroProps) {
   const [count, setCount] = useState(0);
-  const target = 2000000;
+  const target = 1500;
 
   useEffect(() => {
     const duration = 2000;
@@ -26,11 +26,7 @@ export default function Hero({ onQuote }: HeroProps) {
     return () => clearInterval(interval);
   }, []);
 
-  const formatCount = (n: number) => {
-    if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M+`;
-    if (n >= 1000) return `${(n / 1000).toFixed(0)}K+`;
-    return `${n}+`;
-  };
+  const formatCount = (n: number) => `${n}+`;
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-32 sm:py-36 md:py-40">
@@ -121,7 +117,7 @@ export default function Hero({ onQuote }: HeroProps) {
           className="mt-14 flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-sm text-ctx-navy/60 animate-fade-only"
           style={{ animationDelay: '0.6s', opacity: 0 }}
         >
-          {['24/7/365 Operations', 'Real-Time GPS Tracking', '12+ Years Experience', '2M+ Deliveries'].map((item) => (
+          {['24/7/365 Operations', 'Real-Time GPS Tracking', '12+ Years Experience', '1500+ Deliveries'].map((item) => (
             <div key={item} className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-ctx-blue" />
               <span className="font-medium">{item}</span>

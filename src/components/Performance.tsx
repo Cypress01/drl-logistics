@@ -4,11 +4,11 @@ import { Package, Clock, Award } from 'lucide-react';
 const stats = [
   {
     icon: Package,
-    value: 2000000,
+    value: 1500,
     suffix: '+',
     label: 'Successful Deliveries',
     description: 'And counting — powered by precision logistics and real-time visibility.',
-    format: (n: number) => (n >= 1000000 ? `${(n / 1000000).toFixed(1)}M` : n.toLocaleString()),
+    format: (n: number) => n.toString(),
   },
   {
     icon: Clock,
