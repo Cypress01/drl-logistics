@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 const brands: { name: string; initial: string; logo?: string }[] = [
   { name: 'Morgan City Supply of Louisiana', initial: 'M' },
   { name: 'Pelican Companies of America', initial: 'P' },
-  { name: 'Tiger Island Hardware & Outdoors', initial: 'T', logo: 'https://doitbest.scene7.com/is/image/doitbest/569x441-tiger-island-logo' },
+  { name: 'Tiger Island Hardware & Outdoors', initial: 'T', logo: '/images/tiger-island-logo.jpg' },
   { name: 'Clinic Pharmacy', initial: 'C' },
 ];
 
